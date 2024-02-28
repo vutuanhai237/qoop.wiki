@@ -4,7 +4,8 @@ With the purpose simply, we will write the below wiki shortly and easy to unders
 
 We have the below contents:
 
+- Contribute guideline
 - Package requirements
 - Installation guideline
 - Some first examples
-- Advantage functions.
+- Advantage functions: custom state preparation
