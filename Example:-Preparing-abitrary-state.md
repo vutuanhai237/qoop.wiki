@@ -10,7 +10,7 @@ $$
 
 ```
 import numpy as np
-from qsee.compilation.qsp import QuantumStatePreparation
+from qoop.compilation.qsp import QuantumStatePreparation
 ```
 This state can be declared by creating a dictionary
 ```
