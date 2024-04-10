@@ -1,4 +1,4 @@
-We provide existing quantum state via sub-module **qsee.core.state**.
+We provide existing quantum state via sub-module **qoop.core.state**.
 Here is the summary table:
 
 | State                        | Function name | Description                                                                                                                                                                                                                                                                         |
