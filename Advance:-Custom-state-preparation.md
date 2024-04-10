@@ -1,13 +1,13 @@
-In the below, we use **qsee** to define a quantum compilation process:
+In the below, we use **qoop** to define a quantum compilation process:
 
 $U(\theta)V^{\dagger}=I$
 
 where $U(\theta)$ is a parameterized quantum circuit and $V$ is the state which need to prepare.
 
-Step 1. We use the **QuantumStatePreparetion** class from **qsee.compilation** and two modules **ansatz, state**.
+Step 1. We use the **QuantumStatePreparetion** class from **qoop.compilation** and two modules **ansatz, state**.
 ```
-from qsee.compilation.qsp import QuantumStatePreparation
-from qsee.core import ansatz, state
+from qoop.compilation.qsp import QuantumStatePreparation
+from qoop.core import ansatz, state
 import qiskit
 ```
 
