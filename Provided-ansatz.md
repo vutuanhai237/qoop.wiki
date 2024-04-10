@@ -1,13 +1,13 @@
-We provide more than 30 different ansatzes in sub-module qsee.core.ansatz as functions (num_qubits: int, *kwargs) -> qiskit.QuantumCircuit
+We provide more than 30 different ansatzes in sub-module qoop.core.ansatz as functions (num_qubits: int, *kwargs) -> qiskit.QuantumCircuit
 
 ```
-from qsee.core import ansatz
+from qoop.core import ansatz
 wchain_ansatz = ansatz.wchain(3)
 ```
 We can do anything with it as a qiskit circuit, or put it into **QuantumStatePreparation**.
 
 ```
-from qsee.compilation.qsp import 
+from qoop.compilation.qsp import 
 qsp = QuantumStatePreparation(
     u=wchain_ansatz,
     target_state=state.w(num_qubits=3).inverse(),
