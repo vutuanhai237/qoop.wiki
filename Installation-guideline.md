@@ -1,10 +1,10 @@
-**Step 1**. Clone qsee to your base code
+**Step 1**. Clone qoop to your base code
 ```
-git clone https://github.com/vutuanhai237/qsee.git
+git clone https://github.com/vutuanhai237/qoop.git
 ```
 **Step 2**. Install all needed packages.
 ```
-cd qsee
+cd qoop
 pip install -r requirements.txt
 ```
 
@@ -14,11 +14,11 @@ your_repo\
 --codes\
   --a.py
   --b.py
-  --qsee\
+  --qoop\
 --dataset\
 --images\
 ```
-Then, if you want to use **qsee** in file a.py, you must add the below lines
+Then, if you want to use **qoop** in file a.py, you must add the below lines
 
 ```
 import sys
