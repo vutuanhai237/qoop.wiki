@@ -1,6 +1,6 @@
-In various quantum optimization problems, choosing the right ansatz is a critical point that will affect to the result, many template ansatz has been proposed, such as Graph ansatz, EffecientSU, … but it limited to the application which you can apply. Then, we propose a search engine, this search engine can take your problem as input and return for you a good ansatz.
+In various quantum optimization problems, choosing the right ansatz is a critical point that will affect the result. Many template ansatzes have been proposed, such as Graph Ansatz and EffecientSU2, … but they are limited to the applications that you can apply. Then, we propose a search engine called **GA-QAS**. This search engine can take your problem as input and return a good ansatz for you.
 
-Let’s start!
+Now, let’s start!
 
 # Step 1. Define problem (W state preparation)
 
@@ -51,16 +51,16 @@ def fitnessW(qc: qiskit.QuantumCircuit):
     return 1 - compiler.metrics['loss_fubini_study'][-1]
 ```
 
-# Step 2. Genetic algorithm
+# Step 2. Configuration for genetic algorithm
 
 # insert image here
 A genetic algorithm (GA) is a heuristic algorithm based on a genetic combination process. GA processes include Selection, Cross-over, and Mutation. We treat ansatz as an individual in the population (where gates are its genes).
 
 |   Process  |                                                     Method                                                    |
 |:----------:|:-------------------------------------------------------------------------------------------------------------:|
-| Population generation | A $n$ ansatz is initialized from a pool gate (Clifford+Ri+CRi) with certain provided metadata|
-|  Selection | Get fitness value from fitness function; simply sort from high to low, take 1/2                               |
-| Cross-over | Divide 2 ansatz into four parts, then combine each two parts into 2 new ansatz                                |
+| Population generation | A $n$ ansatz is initialized from a pool gate (Clifford+R_i+CR_i) with certain provided metadata|
+|  Selection | Get fitness value from the fitness function; simply sort from high to low and take the first half part |
+| Cross-over | Divide 2 ansatz into four parts, then combine each two parts into 2 new ansatz |
 | Mutation   | Each gate on ansatz has a small probability of mutating to another gate (with the same number of qubits) in the pool |
 
 The overall process can be viewed in Fig.2.
@@ -77,16 +77,59 @@ env_metadata = EEnvironmentMetadata(
         prob_mutate # Mutation probability, usually as small as 0.01 (1%)
 )
 ```
+Then, you need to create an `Environment `object, the important parameter is `fitness_func`, which is the function name that we declared above:
 
+```
+env = EEnvironment(
+     metadata = env_metadata,
+     fitness_func = fitnessW,
+)
+```
+The object EEnvironment has other parameters such as `selection_func`, `crossover_func`, `mutate_func`, `threshold_func` which can be imported from below sub-module:
 
+```
+from qoop.evolution import crossover, mutate, selection, threshold
+```
+or defined by yourself.
 
+|   Parrameter| Default | Function type |
+|:----------:|:---------------------------------:|:----------:|
+| selection_func | selection.elitist_selection  | $f$: [qiskit.QuantumCircuit] $\times$ $\mathbb{R}^{N}$ $\rightarrow$ [qiskit.QuantumCircuit] |
+| crossover_func | crossover.onepoint_crossover | $f$: qiskit.QuantumCircuit $\times$ qiskit.QuantumCircuit $\rightarrow$ qiskit.QuantumCircuit $\times$ qiskit.QuantumCircuit |
+| mutate_func | mutate.layerflip_mutate | $f$: qiskit.QuantumCircuit $\rightarrow$ qiskit.QuantumCircuit |
+| threshold_func | threshold.compilation_threshold | $f$: $\mathbb{R} \rightarrow$ {0,1} |
 
+_**Table 2**: Functions for GA-QAS_
 
+# Step 3. Run GA-QAS
 
+You can call the method `evol()` to start running GA-QAS. 
+```
+env.evol(
+   verbose = 1, 
+   auto_save = True
+)
+```
+There are only two parameters: the first is verbose (1 means print % process, 0 means no print), and the second is the saving option.
+The saving result's folder is detailed on page ...
 
+# Step 4. Plot result
 
+Currently, we support plotting fitness values against a number of generations. In the future, we will develop more presentation plots.
 
+```
+env.plot()
+```
 
+The result is saved in a folder; the default folder name is based on the fitness function name. We care about a file named `best_circuit.qpy`, which is our final solution. Then, we can load it by $\langle qo|op\rangle$ and put it into fitness again to test:
+
+```
+from qoop.backend import utilities
+best_circuit = utilities.load_circuit("Path to best_circuit.qpy")
+fitness_value = fitnessW(best_circuit)
+```
+
+Thanks for reading!
 
 
 
