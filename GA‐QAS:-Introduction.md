@@ -128,6 +128,7 @@ env.plot()
 ```
 
 ![image](https://github.com/vutuanhai237/qoop/assets/43202025/cbf97a45-487a-4db4-9809-19c377978f21)
+
 _Fig 3. Fitness values versus number of generations._
 
 The result is saved in a folder; the default folder name is based on the fitness function name. We care about a file named `best_circuit.qpy`, which is our final solution. Then, we can load it by $\langle qo|op\rangle$ and put it into fitness again to test:
