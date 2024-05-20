@@ -50,7 +50,7 @@ from qoop.core import ansatz, state
 compiler = QuantumStatePreparation(
     u = ansatz.g2(num_qubits = 3, num_layers = 1)
     target_state = state.w(num_qubits = 3).inverse()
-).fit() # Define optimization process and begin to optimize
+).fit(num_steps = 100) # Define the optimization process and begin to optimize in 100 iterations
 compiler.plot() # Plot optimization process
 ```
 
@@ -174,13 +174,13 @@ from qoop.evolution.environment import EEnvironment
 def fitnessW(qc: qiskit.QuantumCircuit):
     qsp = QuantumStatePreparation(
         u = qc,
-        target_state = state.w(2).inverse()
-    ).fit()
+        target_state = state.w(3).inverse()
+    ).fit(num_steps = 100)
     return 1 - qsp.compiler.metrics['loss_fubini_study'][-1] # Fitness value
 
 env_metadata = EEnvironmentMetadata(
-        num_qubits = 2, # As its name
-        depth = 2, # Ansatz depth you want
+        num_qubits = 3, # As its name
+        depth = 4, # Ansatz depth you want
         num_circuit = 4, # Number of ansatz per generation
         num_generation = 10, # Number of generation/iteration for GA 
         prob_mutate = 0.01 # Mutation probability, usually as small as 0.01 (1%)
