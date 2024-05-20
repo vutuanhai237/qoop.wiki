@@ -6,7 +6,7 @@ Now, let’s start!
 
 <img width="673" alt="Screenshot 2024-05-19 at 21 52 36" src="https://github.com/vutuanhai237/qoop/assets/43202025/6e6b7bcc-fc41-43cc-84c5-0d6f2b0e81cc">
 
-_Fig 1. State preparation scheme based on quantum compilation technique, where $U(\theta)$, $V^{\dagger}$ are ansatz and state that need to prepare [1][2]_
+_**Fig 1**. State preparation scheme based on quantum compilation technique, where $U(\theta)$, $V^{\dagger}$ are ansatz and state that need to prepare [1][2]_
 
 
 
@@ -14,7 +14,20 @@ In this post, we will use a Python package named $\langle qo|op \rangle$, which 
 
 `!git clone https://github.com/vutuanhai237/qoop.git`
 
-Note that you should put it on the same level as your Python/Jupyter Notebook file. If not, you should include this line to config the path:
+Note that you should put it on the same level as your Python/Jupyter Notebook file. The best is:
+
+```
+folder_name
+│   your_python_file.py
+|   your_jupyter_file.ipynb    
+└───qoop
+│   └───evolution
+│       │   environment.py
+│       │   cross_over.py
+│       │   ...
+```
+
+If not, you should include this line to config the path:
 
 ```
 import sys
@@ -57,7 +70,7 @@ def fitnessW(qc: qiskit.QuantumCircuit):
 
 <img width="721" alt="Screenshot 2024-05-19 at 22 30 41" src="https://github.com/vutuanhai237/qoop/assets/43202025/81778f5e-dfc7-4946-853d-8c03adf82b37">
 
-_Fig 2. The general pipeline of GA-QAS_ 
+_**Fig 2**. The general pipeline of GA-QAS_ 
 
 A genetic algorithm (GA) is a heuristic algorithm based on a genetic combination process. GA processes include Selection, Cross-over, and Mutation. We treat ansatz as an individual in the population (where gates are its genes).
 
@@ -67,6 +80,8 @@ A genetic algorithm (GA) is a heuristic algorithm based on a genetic combination
 |  Selection | Get fitness value from the fitness function; simply sort from high to low and take the first half part |
 | Cross-over | Divide 2 ansatz into four parts, then combine each two parts into 2 new ansatz |
 | Mutation   | Each gate on ansatz has a small probability of mutating to another gate (with the same number of qubits) in the pool |
+
+_**Tab 1**. Detail of each operation in GA-QAS._
 
 The overall process can be viewed in _Fig. 2_.
 
