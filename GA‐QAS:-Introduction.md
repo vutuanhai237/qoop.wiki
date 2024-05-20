@@ -1,4 +1,4 @@
-In various quantum optimization problems, choosing the right ansatz is a critical point that will affect the result. Many template ansatzes have been proposed, such as Graph Ansatz and EffecientSU2, … but they are limited to the applications that you can apply. Then, we propose a search engine called **GA-QAS**. This search engine can take your problem as input and return a good ansatz for you.
+In various quantum optimization problems, choosing the right ansatz is a critical point that will affect the result. Many template ansatzes have been proposed, such as Graph Ansatz and EffecientSU2, … but they are limited to the applications that you can apply. Then, we propose a search engine called **GA-QAS** (Genetic algorithm for quantum architecture search). This search engine can take your problem as input and return a good ansatz for you.
 
 Now, let’s start!
 
@@ -127,6 +127,9 @@ Currently, we support plotting fitness values against a number of generations. I
 env.plot()
 ```
 
+![image](https://github.com/vutuanhai237/qoop/assets/43202025/cbf97a45-487a-4db4-9809-19c377978f21)
+_Fig 3. Fitness values versus number of generations._
+
 The result is saved in a folder; the default folder name is based on the fitness function name. We care about a file named `best_circuit.qpy`, which is our final solution. Then, we can load it by $\langle qo|op\rangle$ and put it into fitness again to test:
 
 ```
@@ -142,6 +145,8 @@ Thanks for reading!
 [2] Khatri, S., LaRose, R., Poremba, A., Cincio, L., Sornborger, A. T., & Coles, P. J. (2019). Quantum-assisted quantum compiling. Quantum, 3, 140.
 
 # Appendix: Full code
+
+The Jupyter notebook which contains the above code can be found [here](https://github.com/vutuanhai237/GA-QAS/blob/main/example/w_preparation.ipynb)
 
 ```
 import qiskit
