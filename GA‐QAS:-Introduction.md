@@ -132,8 +132,7 @@ env.evol(
 )
 ```
 There are only two parameters: the first is verbose (1 means print % process, 0 means no print), and the second is the saving option.
-The saving result's folder is detailed on page ...
-
+The saving result's folder is detailed on [GA-QAS: folder result](https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-folder-result).
 # Step 4. Plot result
 
 Currently, we support plotting fitness values against a number of generations. In the future, we will develop more presentation plots.
