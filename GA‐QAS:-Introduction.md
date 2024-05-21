@@ -8,8 +8,6 @@ Now, let’s start!
 
 _**Fig 1**. State preparation scheme based on quantum compilation technique, where $U(\theta)$, $V^{\dagger}$ are ansatz and state that need to prepare [1][2]_
 
-
-
 In this post, we will use a Python package named $\langle qo|op \rangle$, which is a core package for our various research, including this research. You can download it via:
 
 `!git clone https://github.com/vutuanhai237/qoop.git`
@@ -29,10 +27,8 @@ folder_name
 
 If not, you should include this line to config the path:
 
-```
-import sys
-sys.path.insert(..)
-```
+<script src="https://gist.github.com/vutuanhai237/903550aeb240cd8387f89c6b3fd60fa8.js"></script>
+
 The required packages are qiskit, matplotlib, and tdqm. First, we define the problem, take example quantum state preparation, more easier W state preparation. 3-qubit W state is defined as:
 
 $$
