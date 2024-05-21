@@ -1,12 +1,12 @@
-In various quantum optimization problems, choosing the right ansatz is a critical point that will affect the result. Many template ansatzes have been proposed, such as Graph Ansatz and EffecientSU2, … but they are limited to the applications that you can apply. Then, we propose a search engine called **GA-QAS** (Genetic algorithm for quantum architecture search). This search engine can take your problem as input and return a good ansatz for you.
+In various quantum optimization problems, choosing the right ansatz is a critical point that will affect the result. Many template ansatzes have been proposed, such as Graph Ansatz and EffecientSU2, … but they are limited to the applications that you can apply. Then, we propose a search engine called **GA-QAS** (Genetic algorithm for quantum architecture search). This search engine can take your problem as input and return a good ansatz for you. In this post, we will guide you on how to use it efficiently.
 
-Now, let’s start!
+## Now, let’s start!
 
 # Step 1. Define problem (W state preparation)
 
 <img width="673" alt="Screenshot 2024-05-19 at 21 52 36" src="https://github.com/vutuanhai237/qoop/assets/43202025/6e6b7bcc-fc41-43cc-84c5-0d6f2b0e81cc">
 
-_**Fig 1**. State preparation scheme based on quantum compilation technique, where $U(\theta)$, $V^{\dagger}$ are ansatz and state that need to prepare [1][2]_
+_**Fig 1**. State preparation scheme based on quantum compilation technique, where_ $U(\theta)$, $V^{\dagger}$ _are ansatz and state that need to prepare [1][2]_
 
 In this post, we will use a Python package named $\langle qo|op \rangle$, which is a core package for our various research, including this research. You can download it via:
 
@@ -27,7 +27,10 @@ folder_name
 
 If not, you should include this line to config the path:
 
-<script src="https://gist.github.com/vutuanhai237/903550aeb240cd8387f89c6b3fd60fa8.js"></script>
+```
+import sys
+sys.path.insert(..)
+```
 
 The required packages are qiskit, matplotlib, and tdqm. First, we define the problem, take example quantum state preparation, more easier W state preparation. 3-qubit W state is defined as:
 
@@ -149,7 +152,22 @@ best_circuit = utilities.load_circuit("Path to best_circuit.qpy")
 fitness_value = fitnessW(best_circuit)
 ```
 
-Thanks for reading!
+# Conclusion
+
+In this post, we have introduced a way to use GA-QAS, just define your own problem (fitness function) and it will help you find best ansatz automatically. For more information and documentation, explore the following links:
+
+- $\langle qo|op\rangle$: core package for GA-QAS. 
+   + [Github](https://github.com/vutuanhai237/qoop)
+   + [Wiki](https://github.com/vutuanhai237/qoop/wiki) 
+   + [Paper](https://doi.org/10.1016/j.softx.2024.101726)
+- GA-QAS: 
+   + Paper: Coming soon.
+   + [Wiki](https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-folder-result): Load folder result and continue to evol()
+   + [Wiki](https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-Full-pipeline): Full pipeline.
+
+Thanks for reading! Please do not hesitate to ask us any questions via e-mail: vutuanhai237@gmail.com or [LinkedIn](https://www.linkedin.com/in/vutuanhai237/).
+
+# References
 
 [1] Hai, V. T., Viet, N. T., & Ho, L. B. (2023). Variational preparation of entangled states on quantum computers. arXiv preprint arXiv:2306.17422.
 
@@ -169,7 +187,7 @@ from qoop.evolution.environment import EEnvironment
 def fitnessW(qc: qiskit.QuantumCircuit):
     qsp = QuantumStatePreparation(
         u = qc,
-        target_state = state.w(3).inverse()
+        target_state = state.w(num_qubits = 3).inverse()
     ).fit(num_steps = 100)
     return 1 - qsp.compiler.metrics['loss_fubini_study'][-1] # Fitness value
 
