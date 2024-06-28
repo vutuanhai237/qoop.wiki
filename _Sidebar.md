@@ -16,9 +16,7 @@
       <li><a href="https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-Introduction">Introduction</a></li>
       <li><a href="https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-folder-result">Folder result</a></li>
       <li><a href="https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-Full-pipeline">Full pipeline</a></li>
-
       <li><a href="https://github.com/vutuanhai237/qoop/wiki/GA%E2%80%90QAS:-parameter">Parameters</a></li>
-
     </ul>
   <li>Example</li>
     <ul>
