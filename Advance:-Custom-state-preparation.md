@@ -35,7 +35,7 @@ The function **state.w(numa_qubits)** returns W state stored in a circuit, note 
 #run the compiler  
 num_qubits = 2
 compiler = QuantumStatePreparation(
-    u = custom_ansatz(num_qubits)
+    u = custom_ansatz(num_qubits),
     target_state = state.w(num_qubits).inverse()
 )
 ```
